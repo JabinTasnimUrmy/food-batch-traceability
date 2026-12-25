@@ -1,0 +1,11 @@
+product_id,product_name,category,shelf_life_days
+PRD-01,Beef mince 500 g,Fresh meat,5
+PRD-02,Rib-eye steak,Fresh meat,8
+PRD-03,Pork chops,Fresh meat,7
+PRD-04,Mixed mince 500 g,Fresh meat,5
+PRD-05,Chicken fillet,Fresh meat,6
+PRD-06,Grilling sausage,Sausage,14
+PRD-07,Beef sausage,Sausage,14
+PRD-08,Cooked ham,Delicatessen,21
+PRD-09,Chicken salad,Delicatessen,6
+PRD-10,Meat pie,Delicatessen,10

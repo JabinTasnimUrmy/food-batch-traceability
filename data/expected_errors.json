@@ -1,0 +1,9 @@
+{
+  "duplicate delivery number": 12,
+  "unknown finished batch": 8,
+  "unknown store": 6,
+  "invalid quantity": 11,
+  "delivered before production": 3,
+  "unknown supplier": 1,
+  "unknown raw batch": 1
+}

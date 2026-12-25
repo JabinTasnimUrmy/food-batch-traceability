@@ -1,0 +1,16 @@
+store_id,store_name,region
+STR-01,Esch,South
+STR-02,Differdange,South
+STR-03,Dudelange,South
+STR-04,Petange,South
+STR-05,Bettembourg,South
+STR-06,Kirchberg,Centre
+STR-07,Gare,Centre
+STR-08,Strassen,Centre
+STR-09,Mersch,Centre
+STR-10,Ettelbruck,North
+STR-11,Diekirch,North
+STR-12,Clervaux,North
+STR-13,Echternach,East
+STR-14,Grevenmacher,East
+STR-15,Remich,East
