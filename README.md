@@ -1,10 +1,20 @@
 # Food Batch Traceability
 
-A supplier reports that a batch of meat is unsafe. This tool shows which products contain it, which stores received them, and which stores have already removed them.
+Food Batch Traceability is a web tool for the quality team of a food company. It follows every batch of meat from the supplier, through production, to the stores.
+
+If a supplier reports an unsafe batch, the team enters its number and sees:
+
+- which products were made from it
+- which stores received them, and how many kg
+- which stores have been called and have removed the product
+
+It also works the other way round. If a customer complains about a product, the tool shows which suppliers the ingredients came from.
+
+It uses PostgreSQL, Python and Streamlit, and runs in Docker.
 
 ![Home page](docs/home.png)
 
-> The data is simulated and the company is fictional. Real batch data is confidential, so I generated 90 days of production with 42 known errors. That way I can test that every error is found.
+**About the data:** it is simulated and the company is fictional, because real batch data is confidential. The files cover 90 days and contain 42 errors that I know about, so I can test that the tool finds all of them.
 
 ## A recall, step by step
 
@@ -56,4 +66,4 @@ Then open http://localhost:8501. The 9 tests run with:
 docker compose run --rm load python -m pytest -p no:cacheprovider
 ```
 
-Built with PostgreSQL, Python, Streamlit and Docker by [Jabin Tasnim Khan Urmy](https://jabintasnimurmy.com).
+Made by [Jabin Tasnim Khan Urmy](https://jabintasnimurmy.com).
