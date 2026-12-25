@@ -1,0 +1,29 @@
+.block-container { padding-top: 0; padding-bottom: 3rem; max-width: 1320px; }
+[data-testid="stHeader"] { background: transparent; }
+h2 { font-size: 1.2rem !important; padding-top: 1rem !important; }
+.band { display: flex; justify-content: space-between; align-items: center; gap: 2rem; background: #13263f; color: #ffffff; padding: 1.1rem 1.6rem; margin-bottom: 1.4rem; border-bottom: 4px solid #f0b429; }
+.band .name { font-size: 1.35rem; font-weight: 700; }
+.band .about { font-size: .92rem; color: #c6d3e3; margin-top: .2rem; }
+.band.large { padding: 2.4rem 2.2rem; }
+.band.large .name { font-size: 2.3rem; line-height: 1.15; }
+.band.large .about { font-size: 1.12rem; line-height: 1.55; max-width: 40rem; margin-top: .7rem; }
+.label { flex: none; background: #ffffff; color: #16202e; padding: .9rem 1.1rem .6rem; border-radius: 3px; text-align: center; font-size: .95rem; letter-spacing: .12em; }
+.label i { display: block; width: 12rem; height: 4.6rem; margin-bottom: .45rem; background: repeating-linear-gradient(90deg, #16202e 0 2px, transparent 2px 5px, #16202e 5px 9px, transparent 9px 11px, #16202e 11px 12px, transparent 12px 16px, #16202e 16px 19px, transparent 19px 21px); }
+.page-title { font-size: 1.7rem; font-weight: 700; margin: 0 0 .3rem; }
+.page-text { font-size: 1.02rem; color: #44546a; max-width: 50rem; margin: 0; line-height: 1.5; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #d2dae4; border-radius: 3px; margin-top: 1rem; }
+.steps div { padding: .8rem 1.1rem; line-height: 1.45; }
+.steps div + div { border-left: 1px solid #d2dae4; }
+.steps b { color: #1f5fa8; margin-right: .4rem; }
+.chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6rem; margin: .4rem 0 .6rem; }
+.chain div { position: relative; background: #f1f4f8; border: 1px solid #d2dae4; border-top: 3px solid #f0b429; border-radius: 3px; padding: .9rem 1.1rem; }
+.chain div:not(:last-child)::after { content: "\2192"; position: absolute; right: -2.05rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: #1f5fa8; }
+.chain strong { display: block; font-size: 1.6rem; }
+.chain small { display: block; color: #5a697c; font-size: .85rem; margin-top: .15rem; }
+@media (max-width: 800px) {
+  .steps, .chain { grid-template-columns: 1fr; gap: .8rem; }
+  .steps div + div { border-left: 0; border-top: 1px solid #d2dae4; }
+  .chain div::after, .label { display: none; }
+}
+[data-testid="stPageLink"] a { padding-left: 0; }
+[data-testid="stPageLink"] p, [data-testid="stPageLink"] span { color: #1f5fa8; font-weight: 700; }

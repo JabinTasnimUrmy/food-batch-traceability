@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: trace
+      POSTGRES_PASSWORD: trace
+      POSTGRES_DB: trace
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U trace -d trace"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  load:
+    build: .
+    image: food-batch-traceability
+    command: python -m pipeline.load
+    environment:
+      DATABASE_URL: postgresql://trace:trace@db:5432/trace
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build: .
+    image: food-batch-traceability
+    environment:
+      DATABASE_URL: postgresql://trace:trace@db:5432/trace
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      load:
+        condition: service_completed_successfully
+
+volumes:
+  database:
