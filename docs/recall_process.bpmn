@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool" name="Recall of an unsafe batch" processRef="Recall" />
+  </bpmn:collaboration>
+  <bpmn:process id="Recall" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_quality" name="Quality team">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>enter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>call</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>report</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_system" name="Traceability system">
+        <bpmn:flowNodeRef>find</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_stores" name="Stores">
+        <bpmn:flowNodeRef>remove</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Unsafe batch reported">
+      <bpmn:outgoing>f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="enter" name="Enter raw batch number">
+      <bpmn:incoming>f0</bpmn:incoming>
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="find" name="Find products and deliveries">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="gw1" name="Rejected records to check?">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="check" name="Check records by hand">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="send" name="Send call list to stores">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:manualTask id="remove" name="Remove product and confirm">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="gw2" name="All stores confirmed?">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="call" name="Call missing stores">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="report" name="Write recall report">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="end" name="Recall closed">
+      <bpmn:incoming>f11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f0" sourceRef="start" targetRef="enter" />
+    <bpmn:sequenceFlow id="f1" sourceRef="enter" targetRef="find" />
+    <bpmn:sequenceFlow id="f2" sourceRef="find" targetRef="gw1" />
+    <bpmn:sequenceFlow id="f3" name="Yes" sourceRef="gw1" targetRef="check" />
+    <bpmn:sequenceFlow id="f4" name="No" sourceRef="gw1" targetRef="send" />
+    <bpmn:sequenceFlow id="f5" sourceRef="check" targetRef="send" />
+    <bpmn:sequenceFlow id="f6" sourceRef="send" targetRef="remove" />
+    <bpmn:sequenceFlow id="f7" sourceRef="remove" targetRef="gw2" />
+    <bpmn:sequenceFlow id="f8" name="Yes" sourceRef="gw2" targetRef="report" />
+    <bpmn:sequenceFlow id="f9" name="No" sourceRef="gw2" targetRef="call" />
+    <bpmn:sequenceFlow id="f10" sourceRef="call" targetRef="remove" />
+    <bpmn:sequenceFlow id="f11" sourceRef="report" targetRef="end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="100" y="60" width="1060" height="570" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_quality_di" bpmnElement="Lane_quality" isHorizontal="true"><dc:Bounds x="130" y="60" width="1030" height="230" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_system_di" bpmnElement="Lane_system" isHorizontal="true"><dc:Bounds x="130" y="290" width="1030" height="170" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_stores_di" bpmnElement="Lane_stores" isHorizontal="true"><dc:Bounds x="130" y="460" width="1030" height="170" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="190" y="132" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="172" y="175" width="72" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="enter_di" bpmnElement="enter"><dc:Bounds x="280" y="110" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="find_di" bpmnElement="find"><dc:Bounds x="280" y="310" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw1_di" bpmnElement="gw1" isMarkerVisible="true"><dc:Bounds x="455" y="325" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="445" y="382" width="70" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="check_di" bpmnElement="check"><dc:Bounds x="425" y="110" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="send_di" bpmnElement="send"><dc:Bounds x="590" y="110" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="remove_di" bpmnElement="remove"><dc:Bounds x="590" y="500" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw2_di" bpmnElement="gw2" isMarkerVisible="true"><dc:Bounds x="775" y="125" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="768" y="85" width="66" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="call_di" bpmnElement="call"><dc:Bounds x="745" y="220" width="110" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="report_di" bpmnElement="report"><dc:Bounds x="890" y="110" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1070" y="132" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1055" y="175" width="66" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f0_di" bpmnElement="f0"><di:waypoint x="226" y="150" /><di:waypoint x="280" y="150" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1"><di:waypoint x="335" y="190" /><di:waypoint x="335" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2"><di:waypoint x="390" y="350" /><di:waypoint x="455" y="350" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3"><di:waypoint x="480" y="325" /><di:waypoint x="480" y="190" /><bpmndi:BPMNLabel><dc:Bounds x="488" y="250" width="18" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4"><di:waypoint x="505" y="350" /><di:waypoint x="620" y="350" /><di:waypoint x="620" y="190" /><bpmndi:BPMNLabel><dc:Bounds x="550" y="332" width="18" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5"><di:waypoint x="535" y="150" /><di:waypoint x="590" y="150" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6"><di:waypoint x="660" y="190" /><di:waypoint x="660" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7"><di:waypoint x="700" y="520" /><di:waypoint x="725" y="520" /><di:waypoint x="725" y="150" /><di:waypoint x="775" y="150" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8"><di:waypoint x="825" y="150" /><di:waypoint x="890" y="150" /><bpmndi:BPMNLabel><dc:Bounds x="848" y="132" width="18" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9"><di:waypoint x="800" y="175" /><di:waypoint x="800" y="220" /><bpmndi:BPMNLabel><dc:Bounds x="808" y="190" width="18" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="800" y="280" /><di:waypoint x="800" y="555" /><di:waypoint x="700" y="555" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="1000" y="150" /><di:waypoint x="1070" y="150" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
